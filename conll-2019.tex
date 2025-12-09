@@ -31,33 +31,38 @@
 
 
 
-\title{\LaTeX双栏中文模板（根据ACL会议模板修改）}
+\title{一种基于transformer和eeg的想象打字分类算法}
 
-\author{韦阳\\
-  计算机科学与技术\\
-  华东师范大学\\
-  \texttt{weiyang@godweiyang.com} \\}
+\author{蒋康\\
+  \texttt{jiangkang2025@ia.ac.cn} \\}
 
 \date{}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-    这里是摘要。这里是摘要。这里是摘要。这里是摘要。这里是摘要。这里是摘要。这里是摘要。
-    这里是摘要。这里是摘要。这里是摘要。这里是摘要。这里是摘要。这里是摘要。这里是摘要。
+    脑机接口（BCI）是一项前沿技术，通过捕捉大脑神经活动产生的电、磁、热等信
+    号，实现对大脑意图的精准解码，从而控制外部设备。在众多脑信号测量技术中，脑电
+    （EEG）信号因其成本低、时间分辨率高、操作简便等优势，成为当前研究的热点领域。
+    运动想象作为 EEG 的重要实验范式，若能成功应用于实践，将显著提升肢体活动
+    受限患者的生活质量。然而，现有常见的运动想象范式，如简单的肢体运动想象或睁眼
+    闭眼想象，在复杂场景下的功能和性能往往难以满足实际需求。
+    为此，本文聚焦于基于可穿戴脑机接口的英文字母闭眼想象打字实验，并基于实验
+    数据开展了深度学习方法下的 26 类分类研究。
+
+    \textbf{关键词}: 脑机接口, 脑电信号, 想象打字
 \end{abstract}
+
+\section{背景}
+脑机接口(Brain-computer interface，BCI)是将人脑与计算机、外部设备等智能系统相连的一种技术，它可以将人脑中的信息转化为计算机可以理解的信号，实现对机器的控制和交互。脑机接口已成为全球科技布局的焦点，美欧等国家/地区纷纷部署研究脑机接口基础及应用。我国“十四五”规划和2035年远景目标纲要将脑机接口列为科技前沿领域攻关，也是科技创新2030—“脑科学与类脑研究”重大项目的布局重点之一。
+中国科学院自动化研究所脑网络组研究中心着力于研究脑认知检测与调控技术相关课题及项目，人脑认知解码是脑机接口重要应用之一，是国内外的重点研究领域，也是实验室的重要课题。想象打字是指被试者在脑海中想象字母轨迹，通过脑机接口采集到被试者脑电数据并利用数据识别对应字母。
+目前，脑机接口主要分为非侵入式和侵入式两种。侵入式脑机接口需要手术，将电极植入到大脑皮层中，风险较大。非侵入式脑机接口则只需将采集脑信号的电极附着在头皮上，是目前国内外的主要研究方向。
+随着人工智能行业的兴起，深度学习方法在各行各业中都得到了相当广泛的应用。在脑机接口领域，深度学习方法同样展现出巨大的潜力。目前，基于深度学习方法的运动想象、语音想象、情绪识别等任务已经取得良好的效果。因此，通过深度学习方法，研究一个基于非侵入式脑机接口的想象打字算法，具有实际意义。
 
 \section{介绍}
 \label{Sec:Introduction}
 这里是介绍。这里是介绍。这里是介绍。这里是介绍。这里是介绍。这里是介绍。这里是介绍。
 这里是介绍。这里是介绍。这里是介绍。这里是介绍。这里是介绍。这里是介绍。这里是介绍。
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\linewidth]{images/multi_headed_attention.jpg}
-    \caption{Transformer结构。}
-    \label{Fig:multi_headed_attention}
-\end{figure}
 
 \section{实验}
 这里是实验。这里是实验。这里是实验。这里是实验。这里是实验。这里是实验。这里是实验。
@@ -65,46 +70,13 @@
 这里是实验。这里是实验。这里是实验。这里是实验。这里是实验。这里是实验。这里是实验。
 这里是实验。这里是实验。这里是实验。这里是实验。这里是实验。这里是实验。这里是实验。
 这里是实验。这里是实验。这里是实验。这里是实验。这里是实验。这里是实验。这里是实验。
-\begin{table}[htbp]
-    \normalsize
-    \begin{center}
-        \begin{tabular}{l|ccc}
-            \hline
-            模型                                     & LR   & LP   & F1            \\
-            \hline
-            \textbf{单模型}                                                         \\
-            \hline
-            \citet{DBLP:conf/nips/VinyalsKKPSH15}     & -    & -    & 88.3          \\
-            \citet{DBLP:conf/naacl/DyerKBS16}         & -    & -    & 89.8          \\
-            \citet{DBLP:conf/acl/ZhuZCZZ13}           & 90.2 & 90.7 & 90.4          \\
-            \citet{DBLP:conf/emnlp/CrossH16}          & 90.5 & 92.1 & 91.3          \\
-            \citet{DBLP:journals/tacl/LiuZ17}         & 91.3 & 92.1 & 91.7          \\
-            \citet{DBLP:conf/acl/SternAK17}           & 90.3 & 93.2 & 91.8          \\
-            \citet{DBLP:journals/tacl/LiuZ17a}        & -    & -    & 91.8          \\
-            \citet{DBLP:conf/acl/BengioSCJLS18}       & 92.0 & 91.7 & 91.8          \\
-            \citet{DBLP:conf/acl/HongH18}             & 91.5 & 92.5 & 92.0          \\
-            \citet{DBLP:conf/coling/TengZ18}          & 92.2 & 92.5 & 92.4          \\
-            \citet{DBLP:conf/emnlp/SternFK17}         & 92.5 & 92.5 & 92.5          \\
-            \citet{DBLP:conf/acl/KleinK18}            & 93.2 & 93.9 & \textbf{93.6} \\
-            \hline\hline
-            \textbf{非单模型}                                         \\
-            \hline
-            \citet{DBLP:conf/emnlp/ChoeC16}           & -    & -    & 93.8          \\
-            \citet{DBLP:journals/tacl/LiuZ17a}        & -    & -    & 94.2          \\
-            \citet{DBLP:conf/acl/FriedSK17}           & -    & -    & 94.7          \\
-            \citet{DBLP:conf/acl/KleinK18}            & 94.9 & 95.4 & 95.1          \\
-            \citet{DBLP:journals/corr/abs-1812-11760} & 95.6 & 96.0 & \textbf{95.8} \\
-            \hline
-        \end{tabular}
-    \end{center}
-    \caption{不同模型在PTB测试集上的最终结果。}
-    \label{Tab:FinalResults}
-\end{table}
+
 
 
 \section*{致谢}
 这里是致谢。这里是致谢。这里是致谢。这里是致谢。这里是致谢。这里是致谢。这里是致谢。
 这里是致谢。这里是致谢。这里是致谢。这里是致谢。这里是致谢。这里是致谢。这里是致谢。
+\cite{*}
 
 \newpage
 \bibliography{conll-2019}

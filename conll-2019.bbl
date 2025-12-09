@@ -1,0 +1,14 @@
+\begin{thebibliography}{1}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+
+\bibitem[{Durrett and Klein(2015)}]{DBLP:conf/acl/DurrettK15}
+Greg Durrett and Dan Klein. 2015.
+\newblock \href {http://aclweb.org/anthology/P/P15/P15-1030.pdf} {Neural {CRF}
+  parsing}.
+\newblock In \emph{Proceedings of the 53rd Annual Meeting of the Association
+  for Computational Linguistics and the 7th International Joint Conference on
+  Natural Language Processing of the Asian Federation of Natural Language
+  Processing, {ACL} 2015, July 26-31, 2015, Beijing, China, Volume 1: Long
+  Papers}, pages 302--312.
+
+\end{thebibliography}
